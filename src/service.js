@@ -657,26 +657,14 @@ export default class LambdaRestService {
     await this._executeCommand(`lambda-name=${sessionName}`);
   }
 
-  /**
-   * Checks if the browser is a multiremote instance
-   * WebdriverIO v10 renamed `isMultiremote` to `isMultiRemote`
-   * @returns {boolean} True if the browser is a multiremote instance
-   */
   _isMultiremote() {
     return Boolean(
       this._browser?.isMultiremote || this._browser?.isMultiRemote
     );
   }
 
-  /**
-   * Gets one instance of a multiremote browser
-   * WebdriverIO v10 no longer stores the instances as properties of the multiremote browser,
-   * `getInstance()` exists in v9 and v10, the property is kept for older versions
-   * @param {string} browserName - Name of the instance in the capabilities
-   * @returns {object} The browser of this instance
-   */
   _getInstance(browserName) {
-    return typeof this._browser.getInstance === "function"
+    return typeof this._browser?.getInstance === "function"
       ? this._browser.getInstance(browserName)
       : this._browser[browserName];
   }
