@@ -382,21 +382,22 @@ export default class LambdaRestService {
 
     return Promise.all(
       Object.keys(this._capabilities).map((browserName) => {
+        const { sessionId } = this._getInstance(browserName);
         log.info(
-          `Update multiremote job for browser '${browserName}' and sessionId ${this._getInstance(browserName).sessionId}, ${status}`
+          `Update multiremote job for browser '${browserName}' and sessionId ${sessionId}, ${status}`
         );
 
         // Print session URL for each remote browser
         if (process.env.LOG_SESSION_URL === "true") {
           const sessionURL = this.getSessionURL(
-            this._getInstance(browserName).sessionId,
+            sessionId,
             this._config.product
           );
           log.info(`Session URL for ${browserName}: ${sessionURL}`);
         }
 
         return this._update({
-          sessionId: this._getInstance(browserName).sessionId,
+          sessionId,
           failures: failures,
           calledOnReload: false,
           browserName: browserName,

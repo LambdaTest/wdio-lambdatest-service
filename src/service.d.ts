@@ -64,4 +64,6 @@ export default class LambdaRestService implements Services.ServiceInstance {
     _executeCommand(cmd: string): Promise<void>;
     getSessionURL(sessionId: string, product: string): string;
     _setSessionRemarks(err: string): Promise<void>;
+    _isMultiremote(): boolean;
+    _getInstance(browserName: string): Browser<'async'>;
 }
